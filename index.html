@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>Ruta entrenamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <span class="marca">RUTA</span>
+    <div class="muesca">
+      <div class="anillo-mini" aria-label="Avance del plan">
+        <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="am-bg"/><circle cx="22" cy="22" r="18" class="am-fg" id="avanceFg"/></svg>
+        <span id="avanceTxt">0</span>
+      </div>
+    </div>
+    <span class="marca der" id="semanaCorta">S–/20</span>
+  </header>
+
+  <main>
+    <!-- HOY -->
+    <section id="hoy" class="vista activa">
+      <div class="titulos">
+        <p class="eyebrow" id="hEyebrow"></p>
+        <h1 id="hTitulo"></h1>
+        <p class="sub" id="hSub"></p>
+      </div>
+      <div class="escena" id="escena">
+        <button class="flecha izq" id="diaPrev" aria-label="Día anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="heroe" id="heroe"></div>
+        <button class="flecha der" id="diaSig" aria-label="Día siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="etiqueta" id="hEtiqueta"></p>
+      <div id="hLista" class="bloque"></div>
+      <div id="hComida" class="bloque"></div>
+    </section>
+
+    <!-- RUTINA -->
+    <section id="rutina" class="vista">
+      <div class="titulos">
+        <p class="eyebrow"><span class="p">• • •</span>Semana<span class="p">• • •</span></p>
+        <h1>RUTINA</h1>
+        <p class="sub">4 DÍAS DE GIMNASIO</p>
+      </div>
+      <div id="rLista" class="bloque"></div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="progreso" class="vista">
+      <div class="titulos">
+        <p class="eyebrow"><span class="p">• • •</span>Registro<span class="p">• • •</span></p>
+        <h1>PROGRESO</h1>
+        <p class="sub" id="pSub">META 64–65 KG</p>
+      </div>
+      <div class="card">
+        <div id="grafico" class="grafico"></div>
+        <p id="resumenPeso" class="nota"></p>
+      </div>
+      <form id="formRegistro" class="card">
+        <h2>Nuevo registro</h2>
+        <div class="fila">
+          <label class="ancho">Fecha<input type="date" name="fecha" required></label>
+          <label>Peso (kg)<input type="number" name="peso" step="0.1" min="30" max="200" inputmode="decimal" required></label>
+          <label>Cintura (cm)<input type="number" name="cintura" step="0.5" min="40" max="150" inputmode="decimal"></label>
+        </div>
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+      <div class="card">
+        <h2>Historial</h2>
+        <ul id="historial" class="lista"></ul>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="plan" class="vista">
+      <div class="titulos">
+        <p class="eyebrow"><span class="p">• • •</span>20 semanas<span class="p">• • •</span></p>
+        <h1>PLAN</h1>
+        <p class="sub">RECOMPOSICIÓN · DEFINICIÓN · AJUSTE</p>
+      </div>
+      <div id="pContenido" class="bloque"></div>
+    </section>
+  </main>
+
+  <!-- Barra inferior -->
+  <nav class="barra" aria-label="Navegación">
+    <button class="timer" id="timer" aria-label="Temporizador de descanso">
+      <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="t-bg"/><circle cx="22" cy="22" r="19" class="t-fg" id="timerFg"/></svg>
+      <span id="timerTxt"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" class="relleno"/></svg></span>
+    </button>
+    <div class="segmentos">
+      <button class="seg activo" data-vista="hoy">Hoy</button>
+      <button class="seg" data-vista="rutina">Rutina</button>
+      <button class="seg" data-vista="progreso">Progreso</button>
+    </div>
+    <span class="separador"></span>
+    <button class="circulo" data-vista="plan" aria-label="Plan">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 4h12v16H6z M9 8h6 M9 12h6 M9 16h4"/></svg></button>
+    <button class="circulo lleno" id="capturar" aria-label="Capturar semana">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  </nav>
+
+  <div class="aviso" id="aviso"></div>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
